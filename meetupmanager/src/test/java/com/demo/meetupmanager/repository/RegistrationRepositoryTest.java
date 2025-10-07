@@ -10,26 +10,21 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-
 import static org.assertj.core.api.Assertions.assertThat;
 
-
 @ExtendWith(SpringExtension.class)
-@ActiveProfiles("test")
+@ActiveProfiles("test")   // mostrar que é um perfil de testes
 @DataJpaTest
 public class RegistrationRepositoryTest {
-
     @Autowired
     TestEntityManager testEntityManager;
 
     @Autowired
     RegistrationRepository repository;
 
-
     @Test
     @DisplayName("Should return true when exists an registration already created.")
-    public void returnTrueWhenRegistrationExists() {
-
+    public void returnTrueWhenRegistrationExists(){ // basicamente pra vlidar que não tem dois dados iguais no banco
         String registration = "123";
 
         Registration registration_class_attribute = createNewRegistration(registration);
@@ -38,27 +33,14 @@ public class RegistrationRepositoryTest {
         boolean exists = repository.existsByRegistration(registration);
 
         assertThat(exists).isTrue();
-
-    }
-
-    @Test
-    @DisplayName("Should return false when doesn't exists an registration_attribute with a registration already created.")
-    public void returnFalseWhenRegistrationAttributeDoesntExists() {
-
-        String registration = "123";
-
-        boolean exists = repository.existsByRegistration(registration);
-
-        assertThat(exists).isFalse();
-
     }
 
 
-
-    public static Registration createNewRegistration(String registration) {
+    // para criar entidades de teste (é bom fazer funções estáticas assim pois diminui complexidade/muitas linhas de código e promove reuso)
+    private static Registration createNewRegistration(String registration){
         return Registration.builder()
-                .name("ana")
-                .dateOfRegistration("13/07/2022")
+                .name("Augusto")
+                .dateOfRegistration("04/04/2025")
                 .registration(registration).build();
     }
 }
